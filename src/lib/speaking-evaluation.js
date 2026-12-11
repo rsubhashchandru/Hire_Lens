@@ -1,5 +1,5 @@
-import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
+import { readRecordingChunks, recordingsRoot } from '@/lib/recording-storage';
 import { deleteRemoteFile, uploadVideo } from '@/lib/session-evaluation';
 
 const reportSchema = { type: 'object', properties: {
@@ -13,14 +13,15 @@ const reportSchema = { type: 'object', properties: {
 export async function evaluateSpeakingRound({ credential, data, recordings }) {
   const apiKey = process.env.GEMINI_API_KEY;
   if (!apiKey) throw new Error('Speaking-round AI is not configured on the server.');
-  const root = resolve(process.cwd(), 'storage', 'session-recordings', 'pri-quiz', credential.id);
+  const roots = [recordingsRoot('pri-quiz', credential.id), resolve(process.cwd(), 'storage', 'session-recordings', 'pri-quiz', credential.id)];
   const remoteFiles = [];
   try {
     for (const segmentIndex of [1, 2]) {
       const rows = recordings.filter(row => row.segmentIndex === segmentIndex).sort((a, b) => a.chunkIndex - b.chunkIndex);
       if (!rows.length) continue;
-      const buffers = await Promise.all(rows.map(row => readFile(resolve(root, `segment-${segmentIndex}-chunk-${row.chunkIndex}.webm`))));
-      const file = await uploadVideo(Buffer.concat(buffers), 'video/webm', `CodeVeritas-speaking-${credential.id}-answer-${segmentIndex}`, apiKey);
+      const video = await readRecordingChunks(roots, rows);
+      if (!video) continue;
+      const file = await uploadVideo(video, 'video/webm', `CodeVeritas-speaking-${credential.id}-answer-${segmentIndex}`, apiKey);
       remoteFiles.push({ ...file, segmentIndex });
     }
     if (!remoteFiles.length) throw new Error('No speaking-round recording was saved.');

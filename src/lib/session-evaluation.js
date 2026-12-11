@@ -1,5 +1,5 @@
-import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
+import { readRecordingChunks, recordingsRoot } from '@/lib/recording-storage';
 import { readRepositorySources } from '@/lib/repo-quiz';
 
 const schema = {
@@ -152,15 +152,15 @@ export async function evaluateTimedSession({ session, repositoryUrl, headers }) 
     groups.get(row.segmentIndex).push(row);
   }
   if (!groups.size) throw new Error('No saved session video was found. Resume the session and record some work before submitting.');
-  const root = resolve(process.cwd(), 'storage', 'session-recordings', session.id);
+  const roots = [recordingsRoot(session.id), resolve(process.cwd(), 'storage', 'session-recordings', session.id)];
   const videoFiles = [];
   let payload;
   let usedModel;
   try {
     for (const [segmentIndex, rows] of [...groups.entries()].sort((a, b) => a[0] - b[0])) {
       const orderedRows = rows.sort((a, b) => a.chunkIndex - b.chunkIndex);
-      const buffers = await Promise.all(orderedRows.map(row => readFile(resolve(root, `segment-${segmentIndex}-chunk-${row.chunkIndex}.${row.mimeType === 'video/mp4' ? 'mp4' : 'webm'}`))));
-      const video = Buffer.concat(buffers);
+      const video = await readRecordingChunks(roots, orderedRows);
+      if (!video) throw new Error('Saved session recording file is unavailable on disk.');
       if (video.length > 1_800_000_000) throw new Error('A saved recording segment exceeds Gemini’s 1.8 GB free-tier upload limit. Shorten the challenge session and retry.');
       const mimeType = orderedRows[0].mimeType;
       const file = await uploadVideo(video, mimeType, `CodeVeritas-session-${session.id}-segment-${segmentIndex}`, apiKey);

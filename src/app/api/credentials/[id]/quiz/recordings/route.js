@@ -3,6 +3,7 @@ import { mkdir, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { currentUser } from '@/lib/auth';
 import { prisma } from '@/lib/db';
+import { isWithinRoot, recordingsRoot } from '@/lib/recording-storage';
 
 export const runtime = 'nodejs';
 const MAX_CHUNK_BYTES = 12 * 1024 * 1024;
@@ -22,8 +23,9 @@ export async function POST(request, { params }) {
   if ((!quizOpen && !speakingOpen) || ![0, 1, 2].includes(segmentIndex) || !Number.isInteger(chunkIndex) || chunkIndex < 0 || chunkIndex > 100_000 || !/^video\/webm(;|$)/.test(type)) return NextResponse.json({ error: 'Invalid or closed recording segment.' }, { status: 409 });
   const bytes = Buffer.from(await request.arrayBuffer());
   if (!bytes.length || bytes.length > MAX_CHUNK_BYTES) return NextResponse.json({ error: 'Quiz recording chunk must be under 12 MB.' }, { status: 413 });
-  const directory = resolve(process.cwd(), 'storage', 'session-recordings', 'pri-quiz', credential.id);
+  const directory = recordingsRoot('pri-quiz', credential.id);
   const filePath = resolve(directory, `segment-${segmentIndex}-chunk-${chunkIndex}.webm`);
+  if (!isWithinRoot(directory, filePath)) return NextResponse.json({ error: 'Invalid recording path.' }, { status: 400 });
   await mkdir(directory, { recursive: true });
   await writeFile(filePath, bytes);
   await prisma.priQuizRecording.upsert({

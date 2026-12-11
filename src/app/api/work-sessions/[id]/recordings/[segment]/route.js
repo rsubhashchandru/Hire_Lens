@@ -1,8 +1,8 @@
 import { NextResponse } from 'next/server';
-import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { currentUser } from '@/lib/auth';
 import { prisma } from '@/lib/db';
+import { readRecordingChunks, recordingsRoot } from '@/lib/recording-storage';
 
 export const runtime = 'nodejs';
 
@@ -17,14 +17,11 @@ export async function GET(request, { params }) {
   if (!Number.isInteger(segmentIndex) || segmentIndex < 0) return NextResponse.json({ error: 'Invalid recording segment.' }, { status: 400 });
   const chunks = await prisma.workSessionRecording.findMany({ where: { workSessionId: session.id, segmentIndex }, orderBy: { chunkIndex: 'asc' } });
   if (!chunks.length) return NextResponse.json({ error: 'No saved video for this segment.' }, { status: 404 });
-  const root = resolve(process.cwd(), 'storage', 'session-recordings', session.id);
+  const roots = [recordingsRoot(session.id), resolve(process.cwd(), 'storage', 'session-recordings', session.id)];
   try {
-    const buffers = await Promise.all(chunks.map(async chunk => {
-      const path = resolve(chunk.filePath);
-      if (!path.startsWith(`${root}${process.platform === 'win32' ? '\\' : '/'}`)) throw new Error('Invalid stored path');
-      return readFile(path);
-    }));
-    return new Response(Buffer.concat(buffers), { headers: { 'Content-Type': chunks[0].mimeType, 'Cache-Control': 'private, no-store' } });
+    const payload = await readRecordingChunks(roots, chunks);
+    if (!payload) return NextResponse.json({ error: 'The saved recording file is unavailable.' }, { status: 404 });
+    return new Response(payload, { headers: { 'Content-Type': chunks[0].mimeType, 'Cache-Control': 'private, no-store' } });
   } catch {
     return NextResponse.json({ error: 'The saved recording file is unavailable.' }, { status: 500 });
   }

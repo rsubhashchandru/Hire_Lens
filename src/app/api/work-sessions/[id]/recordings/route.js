@@ -3,6 +3,7 @@ import { mkdir, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { currentUser } from '@/lib/auth';
 import { prisma } from '@/lib/db';
+import { isWithinRoot, recordingsRoot } from '@/lib/recording-storage';
 
 export const runtime = 'nodejs';
 const MAX_CHUNK_BYTES = 12 * 1024 * 1024;
@@ -23,9 +24,9 @@ export async function POST(request, { params }) {
   const bytes = Buffer.from(await request.arrayBuffer());
   if (!bytes.length || bytes.length > MAX_CHUNK_BYTES) return NextResponse.json({ error: 'Recording chunk must be under 12 MB.' }, { status: 413 });
   const extension = type.startsWith('video/mp4') ? 'mp4' : 'webm';
-  const directory = resolve(process.cwd(), 'storage', 'session-recordings', session.id);
+  const directory = recordingsRoot(session.id);
   const filePath = resolve(directory, `segment-${segmentIndex}-chunk-${chunkIndex}.${extension}`);
-  if (!filePath.startsWith(`${directory}${process.platform === 'win32' ? '\\' : '/'}`)) return NextResponse.json({ error: 'Invalid recording path.' }, { status: 400 });
+  if (!isWithinRoot(directory, filePath)) return NextResponse.json({ error: 'Invalid recording path.' }, { status: 400 });
   await mkdir(directory, { recursive: true });
   await writeFile(filePath, bytes);
   await prisma.workSessionRecording.upsert({
