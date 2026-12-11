@@ -48,7 +48,7 @@ export async function POST(request) {
     if (verified) {
       const credentials = await prisma.credential.findMany({ where: { userId: credential.userId } });
       const pri = calculateUserPRI(credentials);
-      await prisma.user.update({ where: { id: credential.userId }, data: { priScore: pri.score, isVerified: true } });
+      await prisma.user.update({ where: { id: credential.userId }, data: { priScore: pri.score ?? 0, isVerified: true } });
     }
     return NextResponse.json({ review, credential: updated, verified }, { status: 201 });
   } catch (error) {
