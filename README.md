@@ -1,6 +1,4 @@
-# CodeVeritas — Evidence-backed developer credentials
-
-> HackMysuru submission · Team **Code Breakers** · Team ID **TEAM-CB001**
+# HireLens — Evidence-backed developer credentials
 
 | Submission guide | Details |
 |---|---|
@@ -92,16 +90,6 @@ Open `http://localhost:3000`. More details and environment variables are in [doc
 
 See [docs/limitations.md](./docs/limitations.md) for edge cases and next steps.
 
-## Team
-
-| Name | Role | GitHub |
-|---|---|---|
-| Bhavish S | Team member | [@Bhavish-S](https://github.com/Bhavish-S) |
-| Vishesh G Devanur | Team member | [@visheshdevanur](https://github.com/visheshdevanur) |
-| Varshith V | Team member | [@4mh24cs167-tech](https://github.com/4mh24cs167-tech) |
-| Yashavanth B N | Team member | [@bnyashavanth-pro](https://github.com/bnyashavanth-pro) |
-
-**Program/year:** All listed members are in 3rd year.
 
 **College:** Maharaja Institute of Technology Mysore.
 
