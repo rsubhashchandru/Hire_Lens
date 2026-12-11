@@ -1,18 +1,3 @@
-# CodeVeritas — HackMysuru Video and Proximity Sentinel Proposal
-
-**Status:** Proposal and recording plan only. Proximity Sentinel is not implemented by this document. No application code, AI pipeline, database, assessment flow, or architecture is changed by this plan.
-
-| Submission detail | Value |
-|---|---|
-| Team | Code Breakers |
-| Team ID | `TEAM-CB001` |
-| College | Maharaja Institute of Technology Mysore |
-| Members | Bhavish S, Vishesh G Devanur, Varshith V, Yashavanth B N |
-| Year | All members are in 3rd year |
-| Video target | 9:45, one continuous recording, maximum 10:00 |
-| Proposed artifact name | `TEAM-CB001_video.mp4` |
-
-> **Scope distinction:** The HackMysuru video guide and the attached Proximity Sentinel brief are planning inputs. Existing CodeVeritas capabilities below are summarized from the repository documentation. Proximity Sentinel is a separate proposed subsystem and must be described as future work unless it is implemented and verified before recording.
 
 ## 1. Goals
 
@@ -39,7 +24,7 @@ According to `resource-templates/video-guide.md`:
 
 The guide’s sample demo describes civic reports, routing, ward staff, fake photos, and offline synchronization. Those are not CodeVeritas features. This plan adapts the requested demonstrations to the actual developer-assessment platform and requires the team to state honestly that full offline use and offline synchronization are not implemented.
 
-## 3. CodeVeritas product facts to use in the video
+## 3. product facts to use in the video
 
 ### 3.1 Product and users
 
