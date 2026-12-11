@@ -3080,6 +3080,37 @@ html, body {
   }
 }
 
+/* QA Layout & Contrast Fixes */
+.platform-light .sd-kpi .score-ring-wrap {
+  position: static;
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+.platform-light .real-content[data-dashboard-page] .real-page-head {
+  padding: 20px 24px;
+  border: 1px solid #cfe0f5;
+  margin-bottom: 22px;
+}
+
+.platform-light .interview-invitations > article {
+  border-top-color: var(--cv-border);
+}
+
+.platform-light .interview-invitations > article b,
+.platform-light .interview-invitations > article strong {
+  color: var(--cv-ink);
+}
+
+.platform-light .interview-invitations > article small {
+  color: var(--cv-muted);
+}
+
+.platform-light .interview-invitations > article a {
+  color: var(--cv-accent);
+  font-weight: 600;
+}
+
 /* Accessibility: Respect Reduced Motion */
 @media (prefers-reduced-motion: reduce) {
   .cv-page-stage,

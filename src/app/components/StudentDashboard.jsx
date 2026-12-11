@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Activity, ArrowRight, BadgeCheck, Bell, BookOpen, CheckCircle2, ChevronDown, CircleHelp, Code2, FileCheck2, Fingerprint, Github, Layers3, Search, ShieldCheck, Sparkles, Target, X } from 'lucide-react';
 import ScoreRing from './ScoreRing';
+import InterviewInvitations from './InterviewInvitations';
 
 const repoName = value => {
   try { return new URL(value).pathname.split('/').filter(Boolean).slice(-2).join('/'); }
@@ -90,7 +91,9 @@ export default function StudentDashboard({ user, data, challenges = [], setPage,
     </div>
 
     <div className="sd-activity-help-grid"><section className="sd-surface sd-activity-card"><SectionHeading eyebrow="YOUR ACTIVITY" title="Recent activity" detail="Updates from your challenge work." action={<button type="button" className="sd-text-button" onClick={() => go('submissions')}>View all <ArrowRight size={15}/></button>}/>{activities.length ? <div className="sd-activity-list">{activities.map(item => <button type="button" className="sd-activity-row" key={item.id} onClick={() => go(item.page)}><span className={`sd-activity-icon ${item.tone}`}><item.icon size={16}/></span><span className="sd-activity-copy"><b>{item.title}</b><small>{item.detail}</small></span><time>{dateLabel(item.date)}</time></button>)}</div> : <EmptyState title="Your activity will show here" detail="Submit a repository or explore challenges to get started."/>}</section>
-      <aside className="sd-help-card"><div className="sd-help-icon"><CircleHelp size={22}/></div><div className="sd-eyebrow">HERE WHEN YOU NEED IT</div><h2>Need help?</h2><p>Get setup guidance and learn how challenge evidence and reviews work.</p><a href="https://github.com/visheshdevanur/hackmysp2/blob/main/docs/setup.md" target="_blank" rel="noreferrer">Visit Help Center <ArrowRight size={15}/></a><BookOpen className="sd-help-watermark" size={86} aria-hidden="true"/></aside></div>
+      <aside className="sd-help-card"><div className="sd-help-icon"><CircleHelp size={22}/></div><div className="sd-eyebrow">HERE WHEN YOU NEED IT</div><h2>Need help?</h2><p>Get setup guidance and learn how challenge evidence and reviews work.</p><a href="https://github.com/rsubhashchandru/Hire_Lens/blob/main/docs/setup.md" target="_blank" rel="noreferrer">Visit Help Center <ArrowRight size={15}/></a><BookOpen className="sd-help-watermark" size={86} aria-hidden="true"/></aside></div>
+
+    <InterviewInvitations/>
 
     <section className="sd-bottom-cta"><div><div className="sd-eyebrow">EVIDENCE OVER ASSERTIONS</div><h2>Build. Verify. Get Hired.</h2><p>Showcase your real skills with evidence-backed verification.</p></div><button type="button" className="sd-primary-button" onClick={() => go('challenges')}>Explore challenges <ArrowRight size={16}/></button><span className="sd-cta-shape" aria-hidden="true"><ShieldCheck size={94}/></span></section>
   </div>;
