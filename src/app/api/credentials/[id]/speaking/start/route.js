@@ -20,13 +20,19 @@ export async function POST(request, { params }) {
   const seed = randomInt(1, 1_000_000);
   const company = credential.challenge.companyName || 'the company';
   const prompt = `Create exactly one concise, open-ended spoken interview question for a developer candidate. Select a varied question at random (variation seed ${seed}). It must be grounded in the job description and role, test practical understanding, and invite a 1–2 minute answer. Do not ask about personal or protected characteristics. Role: ${credential.challenge.role}. Job description: ${credential.challenge.description}. Requirements: ${credential.challenge.requirements}. Company: ${company}. Return JSON with a single string field named question.`;
+  const models = [...new Set([process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite', process.env.GEMINI_FALLBACK_MODEL || 'gemini-3.1-flash-lite'])];
   let response;
-  try {
-    response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite')}:generateContent`, { method: 'POST', headers: { 'x-goog-api-key': key, 'Content-Type': 'application/json' }, body: JSON.stringify({ contents: [{ role: 'user', parts: [{ text: prompt }] }], generationConfig: { responseMimeType: 'application/json', responseSchema: { type: 'object', properties: { question: { type: 'string' } }, required: ['question'] }, maxOutputTokens: 300 } }), signal: AbortSignal.timeout(30_000) });
-  } catch {
-    return NextResponse.json({ error: 'Gemini could not generate the recruiter-specific question. Retry shortly.' }, { status: 503 });
+  for (const model of models) {
+    try {
+      response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`, { method: 'POST', headers: { 'x-goog-api-key': key, 'Content-Type': 'application/json' }, body: JSON.stringify({ contents: [{ role: 'user', parts: [{ text: prompt }] }], generationConfig: { responseMimeType: 'application/json', responseSchema: { type: 'object', properties: { question: { type: 'string' } }, required: ['question'] }, maxOutputTokens: 300 } }), signal: AbortSignal.timeout(30_000) });
+    } catch {
+      if (model !== models.at(-1)) continue;
+      return NextResponse.json({ error: 'Gemini could not generate the recruiter-specific question. Retry shortly.' }, { status: 503 });
+    }
+    if ([429, 503].includes(response.status) && model !== models.at(-1)) continue;
+    break;
   }
-  if (!response.ok) return NextResponse.json({ error: response.status === 429 ? 'Gemini free-tier limit reached. Try the speaking round later.' : 'Gemini could not generate the recruiter-specific question.' }, { status: response.status === 429 || response.status === 503 ? 503 : 502 });
+  if (!response?.ok) return NextResponse.json({ error: response?.status === 429 ? 'Gemini free-tier limit reached. Try the speaking round later.' : 'Gemini could not generate the recruiter-specific question.' }, { status: response?.status === 429 || response?.status === 503 ? 503 : 502 });
   let generated;
   try { generated = JSON.parse((await response.json()).candidates?.[0]?.content?.parts?.map(part => part.text || '').join('') || '{}'); } catch { generated = {}; }
   const question1 = String(generated.question || '').trim().slice(0, 600);

@@ -227,7 +227,7 @@ html, body {
 .auth-page.login-page,
 .auth-page.register-page {
   min-height: 100svh;
-  grid-template-columns: minmax(430px, 46fr) minmax(460px, 54fr);
+  grid-template-columns: minmax(360px, 46fr) minmax(360px, 54fr);
   background: #f8fafd !important;
   color: var(--cv-ink) !important;
   color-scheme: light;
@@ -3058,6 +3058,37 @@ html, body {
   }
   .platform-light .real-sidebar {
     width: 66px;
+    padding: 16px 8px;
+  }
+  .platform-light .real-sidebar .real-brand {
+    justify-content: center;
+    padding: 0;
+  }
+  .platform-light .real-sidebar .real-brand b,
+  .platform-light .real-sidebar .real-account > span:nth-child(2),
+  .platform-light .real-sidebar .real-nav-title,
+  .platform-light .real-sidebar .real-connected {
+    display: none !important;
+  }
+  .platform-light .real-sidebar .real-account {
+    justify-content: center;
+    padding: 6px;
+    border: 0;
+    background: transparent;
+  }
+  .platform-light .real-sidebar nav button {
+    font-size: 0 !important;
+    gap: 0;
+    justify-content: center;
+    padding: 0;
+    width: 44px;
+    margin: 0 auto;
+  }
+  .platform-light .real-sidebar .real-sidebar-foot button {
+    font-size: 0 !important;
+    gap: 0;
+    justify-content: center;
+    padding: 0;
   }
 }
 
@@ -3071,7 +3102,7 @@ html, body {
     height: 62px;
   }
   .platform-light .real-mobile-nav button {
-    font-size: 10px !important;
+    font-size: 11px !important;
     font-weight: 600;
   }
   .pri-real-row {
@@ -3085,12 +3116,6 @@ html, body {
   position: static;
   margin-left: auto;
   flex-shrink: 0;
-}
-
-.platform-light .real-content[data-dashboard-page] .real-page-head {
-  padding: 20px 24px;
-  border: 1px solid #cfe0f5;
-  margin-bottom: 22px;
 }
 
 .platform-light .interview-invitations > article {
@@ -3109,6 +3134,367 @@ html, body {
 .platform-light .interview-invitations > article a {
   color: var(--cv-accent);
   font-weight: 600;
+}
+
+/* ==========================================================================
+   Front-Page Section Heroes, Bigger Readable Fonts & Colourful UI Polish
+   ========================================================================== */
+html, body {
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.platform-light .real-content[data-dashboard-page] .real-page-head {
+  position: relative;
+  overflow: hidden;
+  padding: 28px 32px;
+  margin-bottom: 24px;
+  border: 1px solid #1e3a8a;
+  border-radius: 18px;
+  background: linear-gradient(122deg, #0b1630 0%, #173476 52%, #2563eb 100%);
+  box-shadow: 0 16px 38px rgba(15, 23, 42, 0.16), 0 4px 12px rgba(37, 99, 235, 0.16);
+}
+
+.platform-light .real-content[data-dashboard-page] .real-page-head::before {
+  width: 6px;
+  background: linear-gradient(180deg, #38bdf8, #818cf8, #34d399);
+}
+
+.platform-light .real-content[data-dashboard-page] .real-page-head::after {
+  content: '';
+  position: absolute;
+  right: -60px;
+  top: -90px;
+  width: 280px;
+  height: 280px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(96, 165, 250, 0.28) 0%, transparent 68%);
+  pointer-events: none;
+}
+
+.platform-light .real-content[data-dashboard-page="submissions"] .real-page-head {
+  border-color: #1d4ed8;
+  background: linear-gradient(122deg, #0c1938 0%, #1e40af 52%, #0284c7 100%);
+}
+
+.platform-light .real-content[data-dashboard-page="challenges"] .real-page-head {
+  border-color: #4338ca;
+  background: linear-gradient(122deg, #11163b 0%, #3730a3 52%, #2563eb 100%);
+}
+
+.platform-light .real-content[data-dashboard-page="codeprint"] .real-page-head {
+  border-color: #0f766e;
+  background: linear-gradient(122deg, #071e26 0%, #0f5156 52%, #0d9488 100%);
+}
+
+.platform-light .real-content[data-dashboard-page="pri"] .real-page-head {
+  border-color: #6d28d9;
+  background: linear-gradient(122deg, #190e36 0%, #5b21b6 54%, #7c3aed 100%);
+}
+
+.platform-light .real-content[data-dashboard-page="passport"] .real-page-head {
+  border-color: #047857;
+  background: linear-gradient(122deg, #081c2b 0%, #155e75 52%, #059669 100%);
+}
+
+.platform-light .real-content[data-dashboard-page="reviews"] .real-page-head,
+.platform-light .real-content[data-dashboard-page="talent"] .real-page-head,
+.platform-light .real-content[data-dashboard-page="verify"] .real-page-head {
+  border-color: #1d4ed8;
+  background: linear-gradient(122deg, #0f172a 0%, #1e3a8a 52%, #0ea5e9 100%);
+}
+
+.platform-light .real-content[data-dashboard-page] .real-page-head .real-eyebrow {
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(191, 219, 254, 0.38);
+  color: #bae6fd;
+  font-size: 12px;
+  padding: 5px 12px;
+}
+
+.platform-light .real-content[data-dashboard-page] .real-page-head h1 {
+  color: #ffffff;
+  font-size: clamp(28px, 3vw, 36px);
+  letter-spacing: -0.03em;
+  margin: 12px 0 6px;
+}
+
+.platform-light .real-content[data-dashboard-page] .real-page-head p {
+  color: #e0f2fe !important;
+  font-size: 16px !important;
+  line-height: 1.6 !important;
+  max-width: 720px;
+}
+
+.platform-light .real-content[data-dashboard-page] .real-page-head .button {
+  position: relative;
+  z-index: 2;
+  background: #ffffff;
+  border-color: #ffffff;
+  color: #1e3a8a;
+  font-size: 14px;
+  font-weight: 700;
+  height: 42px;
+  padding: 0 18px;
+}
+
+.platform-light .real-content[data-dashboard-page] .real-page-head .button.secondary {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.35);
+  color: #ffffff;
+}
+
+.platform-light .real-content[data-dashboard-page] .real-page-head .button:hover:not(:disabled) {
+  background: #eff6ff;
+  color: #1d4ed8;
+}
+
+.platform-light .real-content[data-dashboard-page] .real-page-head .button.secondary:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.24);
+  color: #ffffff;
+}
+
+.cv-sub-kpis {
+  margin-bottom: 20px;
+}
+
+.platform-light .real-panel,
+.public-passport .real-panel {
+  border-top: 3px solid #cbd9f2;
+  border-radius: 16px;
+  padding: 24px 26px;
+}
+
+.platform-light .real-panel-head h2,
+.platform-light .real-panel > h2,
+.public-passport .real-panel h2 {
+  font-size: 20px !important;
+  font-weight: 750;
+  color: var(--cv-ink);
+}
+
+.platform-light .real-panel-head p,
+.platform-light .real-muted,
+.public-passport .real-muted,
+.public-passport .real-panel-head p {
+  font-size: 14.5px !important;
+  line-height: 1.65 !important;
+  color: var(--cv-body) !important;
+}
+
+.platform-light .score-ring-label,
+.public-passport .score-ring-label {
+  font-size: 12.5px !important;
+  color: var(--cv-body) !important;
+  line-height: 1.35;
+}
+
+.platform-light .real-eyebrow,
+.public-passport .real-eyebrow {
+  font-size: 12px !important;
+  letter-spacing: 0.08em;
+}
+
+/* Bigger, crisp & colourful typography inside My Submissions & evidence cards */
+.platform-light .real-content[data-dashboard-page="submissions"] .submission-with-quiz {
+  padding: 18px 0 22px;
+  border-bottom: 2px solid #e2e8f0;
+}
+
+.platform-light .real-content[data-dashboard-page="submissions"] .real-credential b,
+.platform-light .real-content[data-dashboard-page="submissions"] .challenge-score-head > b,
+.platform-light .real-content[data-dashboard-page="submissions"] .quiz-attempt-evidence > b,
+.platform-light .real-content[data-dashboard-page="submissions"] .session-report-head > b,
+.platform-light .real-content[data-dashboard-page="submissions"] .speaking-dashboard-evidence > b,
+.platform-light .real-content[data-dashboard-page="submissions"] .interview-invitations > article b,
+.platform-light .real-content[data-dashboard-page="submissions"] .interview-invitations > article strong {
+  font-size: 17px !important;
+  font-weight: 700 !important;
+  color: var(--cv-ink) !important;
+}
+
+.platform-light .real-content[data-dashboard-page="submissions"] .real-credential small,
+.platform-light .real-content[data-dashboard-page="submissions"] .challenge-score-grid b,
+.platform-light .real-content[data-dashboard-page="submissions"] .speaking-answer-report > b,
+.platform-light .real-content[data-dashboard-page="submissions"] .timeline-heading b,
+.platform-light .real-content[data-dashboard-page="submissions"] .timeline-ci b,
+.platform-light .real-content[data-dashboard-page="submissions"] .github-timeline-toggle,
+.platform-light .real-content[data-dashboard-page="submissions"] .quiz-score-note,
+.platform-light .real-content[data-dashboard-page="submissions"] .session-report h3,
+.platform-light .real-content[data-dashboard-page="submissions"] .session-evidence h4 {
+  font-size: 15.5px !important;
+  line-height: 1.55 !important;
+}
+
+.platform-light .real-content[data-dashboard-page="submissions"] :is(
+  .real-muted,
+  .challenge-score-grid small,
+  .challenge-scorecard > p,
+  .challenge-score-head > span,
+  .challenge-score-head em,
+  .github-timeline-toggle span,
+  .timeline-heading a,
+  .timeline-heading small,
+  .timeline-commits li,
+  .timeline-commits a,
+  .timeline-commits small,
+  .timeline-ci p,
+  .session-report > p,
+  .session-evidence > p,
+  .session-dimensions article > b,
+  .session-dimensions article > span,
+  .session-dimensions article > small,
+  .session-report ul,
+  .session-evidence ul,
+  .quiz-attempt-evidence p,
+  .quiz-attempt-evidence span,
+  .quiz-attempt-evidence small,
+  .quiz-attempt-evidence summary,
+  .quiz-attempt-evidence li,
+  .quiz-attempt-evidence blockquote,
+  .quiz-attempt-evidence div[role="alert"],
+  .speaking-answer-report p,
+  .speaking-answer-report small,
+  .speaking-answer-report li,
+  .speaking-answer-report blockquote,
+  .interview-invitations > article small
+) {
+  font-size: 14.5px !important;
+  line-height: 1.65 !important;
+}
+
+.platform-light .real-content[data-dashboard-page="submissions"] .button {
+  height: 42px;
+  padding: 0 18px;
+  font-size: 14px !important;
+  font-weight: 650;
+}
+
+.submission-speaking-cta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px 16px;
+  margin: 12px 0 14px;
+  padding: 16px 18px;
+  border: 1px solid #bfdbfe;
+  border-left: 4px solid #2563eb;
+  border-radius: 12px;
+  background: linear-gradient(120deg, #eff6ff 0%, #eef2ff 100%);
+}
+
+.speaking-start-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* Public CodePassport Front-Page Polish & Bigger Fonts */
+.public-passport {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 28px 24px 64px;
+  background: var(--cv-bg);
+  color: var(--cv-ink);
+}
+
+.public-passport > header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 22px;
+  padding: 14px 20px;
+  border: 1px solid var(--cv-border);
+  border-radius: 14px;
+  background: #ffffff;
+  box-shadow: var(--cv-shadow-sm);
+}
+
+.public-passport > header a {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--cv-ink);
+}
+
+.public-passport > header b {
+  font-size: 18px;
+}
+
+.public-passport > header b span {
+  color: var(--cv-accent);
+}
+
+.public-passport .public-identity {
+  padding: 28px 30px !important;
+  margin-bottom: 20px !important;
+  border: 1px solid #1e3a8a !important;
+  border-radius: 18px !important;
+  background: linear-gradient(122deg, #0b1630 0%, #173476 54%, #2563eb 100%) !important;
+  color: #ffffff !important;
+  box-shadow: 0 16px 38px rgba(15, 23, 42, 0.16) !important;
+}
+
+.public-passport .public-identity .real-eyebrow {
+  background: rgba(255, 255, 255, 0.14) !important;
+  border: 1px solid rgba(191, 219, 254, 0.36) !important;
+  color: #bae6fd !important;
+  padding: 5px 12px;
+  border-radius: 999px;
+}
+
+.public-passport .public-profile {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+  margin-top: 16px;
+}
+
+.public-passport .public-profile > div {
+  flex: 1;
+  min-width: 200px;
+}
+
+.public-passport .public-identity h1 {
+  color: #ffffff !important;
+  font-size: clamp(26px, 3vw, 34px) !important;
+  margin: 0 0 4px;
+}
+
+.public-passport .public-identity p {
+  color: #dbeafe !important;
+  font-size: 15px !important;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+}
+
+.public-passport .public-identity .score-ring-number {
+  fill: #ffffff !important;
+}
+
+.public-passport .public-identity .score-ring-label {
+  color: #dbeafe !important;
+}
+
+.public-passport .public-identity .score-ring-track {
+  stroke: rgba(255, 255, 255, 0.24) !important;
+}
+
+.public-passport > footer,
+.public-passport .cv-page-stage > footer {
+  font-size: 14px !important;
+  color: var(--cv-body) !important;
+  padding: 16px 4px 0;
+}
+
+.public-passport .cv-page-stage > footer a {
+  color: var(--cv-accent);
+  font-weight: 700;
 }
 
 /* Accessibility: Respect Reduced Motion */

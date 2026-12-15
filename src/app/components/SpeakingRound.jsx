@@ -22,6 +22,7 @@ export default function SpeakingRound({ credentialId, onDone }) {
   const [elapsed, setElapsed] = useState(0);
   const [recording, setRecording] = useState(false);
   const media = useRef({ active: false, failed: false, streams: [], canvasStream: null, audio: null, raf: 0, recorder: null, uploadChain: Promise.resolve(), segment: 1 });
+  const submitRef = useRef(null);
   const base = `/api/credentials/${encodeURIComponent(credentialId)}/speaking`;
 
   const releaseTracks = useCallback(() => {
@@ -154,13 +155,15 @@ export default function SpeakingRound({ credentialId, onDone }) {
     finally { setBusy(false); }
   }
 
+  submitRef.current = submit;
+
   useEffect(() => {
     if (attempt?.status !== 'in_progress') return;
     const check = () => {
       const startedAt = new Date(attempt.startedAt).getTime();
       const seconds = Math.max(0, Math.floor((Date.now() - startedAt) / 1000));
       setElapsed(seconds);
-      if (seconds >= 420 && !busy) submit();
+      if (seconds >= 420 && !busy) submitRef.current?.();
     };
     check(); const timer = setInterval(check, 1000); return () => clearInterval(timer);
   }, [attempt?.status, attempt?.startedAt, busy]);
@@ -186,7 +189,7 @@ export default function SpeakingRound({ credentialId, onDone }) {
   const clock = `${String(Math.floor(remaining / 60)).padStart(2, '0')}:${String(remaining % 60).padStart(2, '0')}`;
   return <section className="real-panel speaking-round">
     <header className="repo-quiz-head"><div><div className="real-eyebrow">SPEAKING ROUND · 7 MINUTES MAX</div><h2>Interview responses</h2><p>Question {activeQuestion + 1} of 2 · {clock} remaining</p></div><span className="speaking-recording-state"><Video size={14}/><Mic size={14}/>{recording ? 'Recording' : 'Preparing'}</span></header>
-    {attempt.status === 'ready' ? <div className="repo-quiz-start"><p>We’ll record your full monitor, camera, and microphone for up to seven minutes. The recording and spoken answers will be sent to Google Gemini for transcription and assessment, and saved for your reviewer and the challenge recruiter. Leaving this tab or stopping capture fails and locks the speaking attempt. AI tools are prohibited during this round.</p><label><input type="checkbox" checked={consent} onChange={event => setConsent(event.target.checked)}/> I understand and consent to the recorded speaking round and AI analysis.</label><button className="button" disabled={!consent || busy} onClick={begin}>{busy ? <LoaderCircle className="spin" size={15}/> : null}Start 7-minute speaking round <ArrowRight size={14}/></button></div> : <div className="speaking-live"><FaceMonitor video={media.current.video} active={recording && attempt.status === 'in_progress'} endpoint={`${base}/integrity`}/><p className="speaking-question">{question || 'Loading your question…'}</p><p className="quiz-no-ai">Speak your answer aloud. AI tools are prohibited. Leaving this tab automatically fails the attempt.</p><div className="speaking-live-controls">{activeQuestion === 0 ? <button className="button" disabled={busy || !recording} onClick={moveToQuestionTwo}>{busy ? <LoaderCircle className="spin" size={15}/> : null}Ask next question <ArrowRight size={14}/></button> : <button className="button" disabled={busy || !recording} onClick={submit}>{busy ? <LoaderCircle className="spin" size={15}/> : null}Submit answers <ArrowRight size={14}/></button>}</div></div>}
+    {attempt.status === 'ready' ? <div className="repo-quiz-start"><p>We’ll record your full monitor, camera, and microphone for up to seven minutes. The recording and spoken answers will be sent to Google Gemini for transcription and assessment, and saved for your reviewer and the challenge recruiter. Leaving this tab or stopping capture fails and locks the speaking attempt. AI tools are prohibited during this round.</p><label><input type="checkbox" checked={consent} onChange={event => setConsent(event.target.checked)}/> I understand and consent to the recorded speaking round and AI analysis.</label><div className="speaking-start-actions"><button className="button" disabled={!consent || busy} onClick={begin}>{busy ? <LoaderCircle className="spin" size={15}/> : null}Start 7-minute speaking round <ArrowRight size={14}/></button><button type="button" className="button secondary" onClick={onDone}>Close</button></div></div> : <div className="speaking-live"><FaceMonitor video={media.current.video} active={recording && attempt.status === 'in_progress'} endpoint={`${base}/integrity`}/><p className="speaking-question">{question || 'Loading your question…'}</p><p className="quiz-no-ai">Speak your answer aloud. AI tools are prohibited. Leaving this tab automatically fails the attempt.</p><div className="speaking-live-controls">{activeQuestion === 0 ? <button className="button" disabled={busy || !recording} onClick={moveToQuestionTwo}>{busy ? <LoaderCircle className="spin" size={15}/> : null}Ask next question <ArrowRight size={14}/></button> : <button className="button" disabled={busy || !recording} onClick={submit}>{busy ? <LoaderCircle className="spin" size={15}/> : null}Submit answers <ArrowRight size={14}/></button>}</div></div>}
     {error && <p className="auth-error" role="alert">{error}</p>}
   </section>;
 }
